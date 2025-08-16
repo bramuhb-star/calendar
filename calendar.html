@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Выбор даты</title>
+    <script src="https://cdn.jsdelivr.net/npm/telegram-webapp-datepicker@1.0.0/dist/datepicker.min.js"></script>
+</head>
+<body>
+    <script>
+        const datePicker = new TelegramDatePicker({
+            onSelect: (date) => {
+                Telegram.WebApp.sendData(JSON.stringify({ date }));
+            }
+        });
+        datePicker.show();
+    </script>
+</body>
+</html>
